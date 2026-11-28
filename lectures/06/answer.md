@@ -69,7 +69,34 @@ GPT-4以降、Notion、Gmail、Chromeなど、さまざまなツールを急速�
 
 <!-- 基礎・実装・発展のどれか1つに取り組めば完了です。 -->
 
-- 取り組んだレベル：基礎 / 実装 / 発展
+- 取り組んだレベル：実装 / 発展
 - やったこと：
+実装：第3回で作った make_quiz を、app/mcp_server.py で公開した。引数が範囲外とき（例：存在しない回）に、分かりやすいメッセージを返すようにした
+発展：claudeのMCP サーバー設定方法を公式ドキュメントから調べ、演習の設定方法との違いを調査した。
 - 結果：
+実装：出力は以下となり、期待通りの出力を得ることができた。
+@yama-k-0129 ➜ /workspaces/lecture-ai-engineering-2026 (lec06) $ uv run python -m app.mcp_agent --trace \
+"第99回のクイズを作って"
+[server] glossary: コマンドで起動（uv run python -m app.mcp_server）
+[server] fetch: コマンドで起動（uvx mcp-server-fetch==2026.11.11 --no-readability-js）
+[server] aws: URL に接続（https://knowledge-mcp.global.api.aws）
+[model] gemini-3.5-flash-lite
+[tools] MCP サーバー（app/mcp_servers.json）
+第99回という回は用語集に用意されておりません。現在用意されている回は **第1回、第2回、第3回、第4回、第6回** です。
+
+どの回のクイズを作りますか？ ご希望の回をお知らせください！
+
+--- trace ---
+[tool call]   glossary_make_quiz({'lecture': 99})
+[tool return] glossary_make_quiz -> 第99回の用語は用語集にありません。用意されている回: 1, 2, 3, 4, 6…
+[usage] 入力 5,719 tokens / 出力 77 tokens / モデル応答 2 回
+
+発展：
+演習の mcp_servers.json と Claude Code の .mcp.json は、最上位が mcpServers で、その下にサーバー名ごとに設定を書く枠組みと、ローカルサーバー(stdio)を command と args で書く形が同じ。違いはリモートサーバー(aws)の書き方だけで、Claude Code は type を省略した url 付きのエントリを stdio と読んで設定エラーにするため "type": "http" が必要だが、演習のファイルは urlのみ。
+
+
 - 気づき・疑問：
+実装：ツールを使用したため、回答はほぼツールの戻り値として返されたことがわかった。ツールを使うことによりモデルの出力の不確実性を軽減できることがわかった。
+発展：
+ mcpServers は共通の枠組みであり、書き方をほぼ使い回せることである。ただし、接続方式をどう判定するかという細部は規格の外にあり、サービスごとに異なることがわかった。
+また、Claude Code が type の省略を stdio とみなすのは、もともと stdio だけだった設定形式にリモート対応を足した経緯があり、既存の書き方を壊さないためのものだと思った。

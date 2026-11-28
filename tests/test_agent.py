@@ -50,7 +50,7 @@ def test_material_result_reaches_the_model(monkeypatch):
     # assert returns and returns[0].tool_name == "search_glossary"
     # 【講座側(第5回)】
     assert returns and returns[0].tool_name == "search_materials"
-    assert json.loads(returns[0].content)["results"] == [hit]
+    assert json.loads(returns[0].content)["results"] == [{**hit, "role": "hit"}]
 
 
 # ================ ここから【自分の宿題(第3回)】のテスト ================
