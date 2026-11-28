@@ -34,7 +34,8 @@ def test_chat_reuses_conversation_for_multiple_questions(monkeypatch, capsys):
         text="回答",
     )
     conversation = SimpleNamespace(
-        send_message=lambda question: sent_messages.append(question) or response
+    send_message=lambda question: sent_messages.append(question) or response,
+    get_history=lambda: [],
     )
     client = SimpleNamespace(
         chats=SimpleNamespace(create=lambda **kwargs: conversation)

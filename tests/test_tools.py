@@ -58,6 +58,9 @@ def test_make_quiz_returns_question_and_answer_of_the_lecture():
 
 def test_make_quiz_reports_lecture_without_terms():
     assert "用語集にありません" in tools.make_quiz(0)
+    message = tools.make_quiz(99)
+    assert "第99回" in message
+    assert "用意されている回:" in message
 
 
 def test_save_learning_log_writes_file_and_rejects_empty(tmp_path, monkeypatch):

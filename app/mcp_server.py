@@ -28,6 +28,10 @@ server = MCPServer(
 server.tool()(tools.search_glossary)
 
 # TODO(宿題・基礎): get_lecture_summary も公開しよう
+server.tool()(tools.get_lecture_summary)
+
+# 第3回で作った確認問題ツールも MCP から使えるようにする
+server.tool()(tools.make_quiz)
 
 
 def main() -> None:
